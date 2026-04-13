@@ -1,0 +1,30 @@
+server:
+  port: 19800
+spring:
+  application:
+    name: aletheia-config
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos123..
+        namespace: fb80a852-8e13-4bde-b6e4-d7c653938c7e
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos123..
+        namespace: fb80a852-8e13-4bde-b6e4-d7c653938c7e
+        group: DEFAULT_GROUP
+  datasource:
+    druid:
+      url: jdbc:mysql://127.0.0.1:3306/aletheia?allowPublicKeyRetrieval=true&characterEncoding=utf8&useUnicode=true&useSSL=false&serverTimezone=Asia/Shanghai
+      username: aletheia
+      password: FtuU18XbR0u3p69Y
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      initial-size: 5
+      max-active: 20
+      min-idle: 5
+      max-wait: 60000
+      validation-query: SELECT 1
