@@ -1,7 +1,5 @@
 package com.zeeyeh.aletheia.config.model.entity;
 
-.model.entity;
-
 import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
