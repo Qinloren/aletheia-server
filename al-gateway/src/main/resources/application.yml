@@ -1,0 +1,23 @@
+server:
+  port: 19800
+spring:
+  config:
+    import:
+      - nacos:al-gateway.yaml?group=DEFAULT_GROUP&refreshEnabled=true&namespace=fb80a852-8e13-4bde-b6e4-d7c653938c7e
+  application:
+    name: aletheia-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos123..
+        namespace: fb80a852-8e13-4bde-b6e4-d7c653938c7e
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos123..
+        namespace: fb80a852-8e13-4bde-b6e4-d7c653938c7e
+        group: DEFAULT_GROUP
+        file-extension: yaml
