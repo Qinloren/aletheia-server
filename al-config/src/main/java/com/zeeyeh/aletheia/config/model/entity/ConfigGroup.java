@@ -1,16 +1,19 @@
 package com.zeeyeh.aletheia.config.model.entity;
 
+import com.mybatisflex.annotation.Column;
 import com.mybatisflex.annotation.Id;
+import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
-import java.io.Serializable;
-import java.time.LocalDateTime;
-
-import java.io.Serial;
-
+import com.mybatisflex.core.keygen.KeyGenerators;
+import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.time.LocalDateTime;
 
 /**
  * 配置分组表 实体类。
@@ -31,7 +34,7 @@ public class ConfigGroup implements Serializable {
     /**
      * 配置组Id
      */
-    @Id
+    @Id(keyType = KeyType.Generator, value = KeyGenerators.snowFlakeId)
     private Long id;
 
     /**
@@ -57,12 +60,12 @@ public class ConfigGroup implements Serializable {
     /**
      * 状态：0禁用，1启用
      */
-    private Integer status;
+    private FlagEnums status;
 
     /**
      * 是否内置：0否，1是
      */
-    private Integer builtIn;
+    private FlagEnums builtIn;
 
     /**
      * 备注
@@ -92,6 +95,6 @@ public class ConfigGroup implements Serializable {
     /**
      * 是否删除
      */
+    @Column(isLogicDelete = true)
     private Integer deleted;
-
 }

@@ -1,16 +1,18 @@
 package com.zeeyeh.aletheia.config.model.entity;
 
-import com.mybatisflex.annotation.Id;
-import com.mybatisflex.annotation.Table;
-import java.io.Serializable;
-import java.time.LocalDateTime;
-
-import java.io.Serial;
-
+import com.mybatisflex.annotation.*;
+import com.mybatisflex.core.keygen.KeyGenerators;
+import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
+import com.zeeyeh.aletheia.config.model.enums.ValueTypes;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * 配置项表 实体类。
@@ -31,7 +33,7 @@ public class Config implements Serializable {
     /**
      * 配置Id
      */
-    @Id
+    @Id(keyType = KeyType.Generator, value = KeyGenerators.snowFlakeId)
     private Long id;
 
     /**
@@ -57,7 +59,7 @@ public class Config implements Serializable {
     /**
      * 值类型：0字符串，1数字，2布尔，3JSON，4富文本
      */
-    private String valueType;
+    private ValueTypes valueType;
 
     /**
      * 默认值
@@ -72,22 +74,22 @@ public class Config implements Serializable {
     /**
      * 是否必填：0否，1是
      */
-    private Integer requiredFlag;
+    private FlagEnums requiredFlag;
 
     /**
      * 是否可编辑：0否，1是
      */
-    private Integer editableFlag;
+    private FlagEnums editableFlag;
 
     /**
      * 是否前台可见：0否，1是
      */
-    private Integer visibleFlag;
+    private FlagEnums visibleFlag;
 
     /**
      * 是否加密存储：0否，1是
      */
-    private Integer encryptedFlag;
+    private FlagEnums encryptedFlag;
 
     /**
      * 排序编号
@@ -97,12 +99,12 @@ public class Config implements Serializable {
     /**
      * 状态： 0禁用， 1启用
      */
-    private Integer status;
+    private FlagEnums status;
 
     /**
      * 是否内置： 0否，1是
      */
-    private Integer builtIn;
+    private FlagEnums builtIn;
 
     /**
      * 备注
@@ -132,6 +134,6 @@ public class Config implements Serializable {
     /**
      * 是否删除
      */
-    private Integer deleted;
-
+    @Column(isLogicDelete = true)
+    private Boolean deleted;
 }

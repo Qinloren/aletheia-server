@@ -1,16 +1,18 @@
 package com.zeeyeh.aletheia.config.model.entity;
 
 import com.mybatisflex.annotation.Id;
+import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
-import java.io.Serializable;
-import java.time.LocalDateTime;
-
-import java.io.Serial;
-
+import com.mybatisflex.core.keygen.KeyGenerators;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Version;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.time.LocalDateTime;
 
 /**
  * 配置变更记录表 实体类。
@@ -31,8 +33,8 @@ public class ConfigLog implements Serializable {
     /**
      * 记录Id
      */
-    @Id
-    private Integer id;
+    @Id(keyType = KeyType.Generator, value = KeyGenerators.snowFlakeId)
+    private Long id;
 
     /**
      * 配置Id
@@ -60,11 +62,6 @@ public class ConfigLog implements Serializable {
     private Long changedBy;
 
     /**
-     * 修改人名称
-     */
-    private String changedByName;
-
-    /**
      * 修改原因
      */
     private String reason;
@@ -79,4 +76,9 @@ public class ConfigLog implements Serializable {
      */
     private String clientIp;
 
+    /**
+     * 历史版本
+     */
+    @Version
+    private Integer version;
 }
