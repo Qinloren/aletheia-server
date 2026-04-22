@@ -1,6 +1,10 @@
 server:
-  port: 19800
+  port: 19801
 spring:
+  config:
+    import:
+      - nacos:al-config.yaml
+      - nacos:aletheia.yaml
   application:
     name: aletheia-config
   cloud:
