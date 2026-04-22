@@ -1,0 +1,98 @@
+version: "3.9"
+
+services:
+  # ES大数据搜索
+  elasticsearch:
+    image: elasticsearch:8.19.14
+    container_name: elasticsearch
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    environment:
+      - "TZ=Asia/Shanghai"
+      - "discovery.type=single-node"
+      - "xpack.security.enabled=false"
+      - "xpack.security.enrollment.enabled=false"
+      - "ES_JAVA_OPTS=-Xms1024m -Xmx1024m"
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  # skywalking分布式链路追踪
+  skywalking-oap-server:
+    image: ghcr.io/apache/skywalking/oap:latest
+    container_name: skywalking-oap-server
+    restart: always
+    ports:
+      - "12800:12800"
+      - "11800:11800"
+    environment:
+      - TZ=Asia/Shanghai
+      - SW_STORAGE=elasticsearch
+      - SW_STORAGE_ES_VERSION=8
+      - SW_STORAGE_ES_CLUSTER_NODES=elasticsearch:9200
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/12800'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  skywalking-ui:
+    image: ghcr.io/apache/skywalking/ui:latest
+    container_name: skywalking-ui
+    restart: always
+    ports:
+      - "13800:8080"
+    environment:
+      - TZ=Asia/Shanghai
+      - SW_OAP_ADDRESS=http://skywalking-oap-server:12800
+    depends_on:
+      skywalking-oap-server:
+        condition: service_healthy
+  # 消息队列
+  rocketmq-namesrv:
+    image: apache/rocketmq:5.3.2
+    container_name: rocketmq-namesrv
+    ports:
+      - "9876:9876"
+    command: sh mqnamesrv
+    networks:
+      - rocketmq
+  rocketmq-broker:
+    image: apache/rocketmq:5.3.2
+    container_name: rocketmq-broker
+    ports:
+      - "10909:10909"
+      - "10911:10911"
+      - "10912:10912"
+    environment:
+      - NAMESRV_ADDR=rocketmq-namesrv:9876
+    depends_on:
+      - rocketmq-namesrv
+    networks:
+      - rocketmq
+    command: sh mqbroker
+  rocketmq-proxy:
+    image: apache/rocketmq:5.3.2
+    container_name: rocketmq-proxy
+    restart: on-failure
+    networks:
+      - rocketmq
+    depends_on:
+      - rocketmq-broker
+      - rocketmq-namesrv
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    environment:
+      - NAMESRV_ADDR=rocketmq-namesrv:9876
+    command: sh mqproxy
+# 容器网络
+networks:
+  rocketmq:
+    driver: bridge
