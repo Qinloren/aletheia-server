@@ -5,7 +5,6 @@ import com.zeeyeh.aletheia.common.core.entity.Result;
 import com.zeeyeh.aletheia.common.core.entity.Results;
 import com.zeeyeh.aletheia.common.web.annotations.IgnoreWrapResponse;
 import com.zeeyeh.aletheia.common.web.config.WrapResponseProperties;
-import org.apache.skywalking.apm.toolkit.trace.TraceContext;
 import org.jspecify.annotations.Nullable;
 import org.springframework.core.MethodParameter;
 import org.springframework.core.io.Resource;

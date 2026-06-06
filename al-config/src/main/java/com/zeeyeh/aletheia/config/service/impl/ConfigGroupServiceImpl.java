@@ -10,6 +10,7 @@ import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.zeeyeh.aletheia.common.core.constants.ErrorCode;
 import com.zeeyeh.aletheia.common.core.exception.BusinessException;
+import com.zeeyeh.aletheia.common.db.enums.FlagEnums;
 import com.zeeyeh.aletheia.common.web.entity.PageResult;
 import com.zeeyeh.aletheia.config.mapper.ConfigGroupMapper;
 import com.zeeyeh.aletheia.config.model.dto.ConfigGroupCreateDto;
@@ -17,12 +18,12 @@ import com.zeeyeh.aletheia.config.model.dto.ConfigGroupPageQueryDto;
 import com.zeeyeh.aletheia.config.model.dto.ConfigGroupUpdateDto;
 import com.zeeyeh.aletheia.config.model.entity.ConfigGroup;
 import com.zeeyeh.aletheia.config.model.entity.ConfigGroupCacheKeys;
-import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
 import com.zeeyeh.aletheia.config.model.vo.ConfigGroupVo;
 import com.zeeyeh.aletheia.config.service.ConfigGroupService;
 import io.github.linpeilie.Converter;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -40,15 +41,15 @@ import java.util.stream.Collectors;
 @Service
 public class ConfigGroupServiceImpl extends ServiceImpl<ConfigGroupMapper, ConfigGroup> implements ConfigGroupService {
 
-    @Value("${app.redis.ttl:30}")
+    @Value("${aletheia.redis.ttl:30}")
     private Long cacheTtl;
-    @Value("${app.redis.null_ttl:30}")
+    @Value("${aletheia.redis.null_ttl:30}")
     private Long cacheNullTtl;
     private final Converter converter;
     private final ConfigGroupMapper configGroupMapper;
     private final RedisTemplate<String, Object> redisTemplate;
 
-    public ConfigGroupServiceImpl(Converter converter, ConfigGroupMapper configGroupMapper, RedisTemplate<String, Object> redisTemplate) {
+    public ConfigGroupServiceImpl(Converter converter, ConfigGroupMapper configGroupMapper, RedisTemplate<String, Object> redisTemplate, ApplicationEventPublisher applicationEventPublisher) {
         this.converter = converter;
         this.configGroupMapper = configGroupMapper;
         this.redisTemplate = redisTemplate;
@@ -114,8 +115,6 @@ public class ConfigGroupServiceImpl extends ServiceImpl<ConfigGroupMapper, Confi
             return (ConfigGroupVo) value;
         }
         ConfigGroup configGroup = this.getById(groupId);
-//        ConfigGroup configGroup = configGroupMapper.selectOneById(groupId);
-//        ConfigGroup configGroup = this.getOne(QueryWrapper.create().eq(ConfigGroup::getId, groupId));
         return getConfigGroupVo(cacheKey, configGroup);
     }
 
@@ -184,13 +183,13 @@ public class ConfigGroupServiceImpl extends ServiceImpl<ConfigGroupMapper, Confi
                 ConfigGroup configGroup = dbMap.get(missKey);
                 String redisKey = ConfigGroupCacheKeys.groupKeyKey(missKey);
                 if (configGroup == null) {
-                    redisTemplate.opsForValue().set(redisKey, "__NULL__", cacheNullTtl, TimeUnit.MINUTES);
+                    redisTemplate.opsForValue().set(redisKey, "__NULL__", cacheNullTtl, TimeUnit.SECONDS);
                     continue;
                 }
                 ConfigGroupVo groupVo = converter.convert(configGroup, ConfigGroupVo.class);
                 resultMap.put(missKey, groupVo);
-                redisTemplate.opsForValue().set(redisKey, groupVo, cacheTtl, TimeUnit.MINUTES);
-                redisTemplate.opsForValue().set(ConfigGroupCacheKeys.groupIdKey(configGroup.getId()), groupVo, cacheTtl, TimeUnit.MINUTES);
+                redisTemplate.opsForValue().set(redisKey, groupVo, cacheTtl, TimeUnit.SECONDS);
+                redisTemplate.opsForValue().set(ConfigGroupCacheKeys.groupIdKey(configGroup.getId()), groupVo, cacheTtl, TimeUnit.SECONDS);
             }
         }
         return resultMap;
@@ -199,11 +198,11 @@ public class ConfigGroupServiceImpl extends ServiceImpl<ConfigGroupMapper, Confi
     @NonNull
     private ConfigGroupVo getConfigGroupVo(String cacheKey, ConfigGroup configGroup) {
         if (configGroup == null) {
-            redisTemplate.opsForValue().set(cacheKey, "__NULL__", cacheNullTtl, TimeUnit.MINUTES);
+            redisTemplate.opsForValue().set(cacheKey, "__NULL__", cacheNullTtl, TimeUnit.SECONDS);
             throw new BusinessException(ErrorCode.PARAM_ERROR, "配置分组不存在");
         }
         ConfigGroupVo groupVo = converter.convert(configGroup, ConfigGroupVo.class);
-        redisTemplate.opsForValue().set(cacheKey, groupVo, cacheTtl, TimeUnit.MINUTES);
+        redisTemplate.opsForValue().set(cacheKey, groupVo, cacheTtl, TimeUnit.SECONDS);
         return groupVo;
     }
 

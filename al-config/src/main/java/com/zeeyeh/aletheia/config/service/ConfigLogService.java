@@ -5,11 +5,8 @@ import com.mybatisflex.core.service.IService;
 import com.zeeyeh.aletheia.common.web.entity.PageResult;
 import com.zeeyeh.aletheia.config.model.dto.ConfigLogCreateDto;
 import com.zeeyeh.aletheia.config.model.dto.ConfigLogPageQueryDto;
-import com.zeeyeh.aletheia.config.model.dto.ConfigPageQueryDto;
 import com.zeeyeh.aletheia.config.model.entity.ConfigLog;
 import com.zeeyeh.aletheia.config.model.vo.ConfigLogVo;
-
-import java.util.List;
 
 /**
  * 配置变更记录表 服务层。

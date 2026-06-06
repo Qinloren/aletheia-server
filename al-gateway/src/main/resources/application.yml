@@ -3,7 +3,8 @@ server:
 spring:
   config:
     import:
-      - nacos:al-gateway.yaml?group=DEFAULT_GROUP&refreshEnabled=true&namespace=fb80a852-8e13-4bde-b6e4-d7c653938c7e
+      - nacos:al-gateway.yaml
+      - nacos:aletheia.yaml
   application:
     name: aletheia-gateway
   cloud:

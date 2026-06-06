@@ -1,0 +1,23 @@
+server:
+  port: 19804
+spring:
+  config:
+    import:
+      - optional:nacos:al-auth.yaml
+      - nacos:aletheia.yaml
+  application:
+    name: aletheia-auth
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos123..
+        namespace: fb80a852-8e13-4bde-b6e4-d7c653938c7e
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos123..
+        namespace: fb80a852-8e13-4bde-b6e4-d7c653938c7e
+        group: DEFAULT_GROUP

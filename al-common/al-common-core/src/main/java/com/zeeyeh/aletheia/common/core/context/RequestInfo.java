@@ -35,12 +35,67 @@ public class RequestInfo {
     private String token;
 
     /**
-     * 客户端ip
+     * 请求IP
      */
     private String ip;
 
     /**
-     * 客户端平台
+     * 设备Id
      */
-    private String platform;
+    private String deviceId;
+
+    /**
+     * 客户端类型
+     */
+    private Integer clientType;
+
+    /**
+     * 客户端版本
+     */
+    private String clientVersion;
+
+    /**
+     * 浏览器名称
+     */
+    private String browserName;
+
+    /**
+     * 浏览器语言
+     */
+    private String browserLanguage;
+
+    /**
+     * 浏览器版本
+     */
+    private String browserVersion;
+
+    /**
+     * 浏览器平台
+     */
+    private String browserPlatform;
+
+    /**
+     * 设备名称
+     */
+    private String deviceName;
+
+    /**
+     * 设备版本
+     */
+    private String deviceVersion;
+
+    /**
+     * CPU核心数
+     */
+    private Integer cpuCoreNum;
+
+    /**
+     * 设备内存
+     */
+    private Integer deviceMemory;
+
+    /**
+     * 请求地理位置
+     */
+    private String location;
 }

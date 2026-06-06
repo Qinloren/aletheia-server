@@ -1,7 +1,6 @@
 package com.zeeyeh.aletheia.config.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.mybatisflex.core.update.UpdateWrapper;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.zeeyeh.aletheia.config.mapper.ConfigVersionMapper;
 import com.zeeyeh.aletheia.config.model.entity.ConfigVersion;

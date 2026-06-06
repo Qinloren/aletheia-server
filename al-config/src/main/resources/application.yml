@@ -3,7 +3,7 @@ server:
 spring:
   config:
     import:
-      - nacos:al-config.yaml
+      - optional:nacos:al-config.yaml
       - nacos:aletheia.yaml
   application:
     name: aletheia-config

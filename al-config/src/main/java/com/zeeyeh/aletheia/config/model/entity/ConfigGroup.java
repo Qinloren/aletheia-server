@@ -5,7 +5,7 @@ import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
 import com.mybatisflex.core.keygen.KeyGenerators;
-import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
+import com.zeeyeh.aletheia.common.db.enums.FlagEnums;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

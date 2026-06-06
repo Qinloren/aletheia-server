@@ -1,6 +1,9 @@
 package com.zeeyeh.aletheia.config.event;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
@@ -8,6 +11,9 @@ import java.time.LocalDateTime;
  * 配置变更事件
  */
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class ConfigChangedEvent {
     /**
      * 事件唯一标识
@@ -40,9 +46,14 @@ public class ConfigChangedEvent {
     private String reason;
 
     /**
-     * 版本
+     * 更新人
      */
-    private Long version;
+    private Long changedBy;
+
+    /**
+     * 客户端Ip
+     */
+    private String clientIp;
 
     /**
      * 发布时间

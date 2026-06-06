@@ -1,8 +1,8 @@
 package com.zeeyeh.aletheia.config.model.vo;
 
 
+import com.zeeyeh.aletheia.common.db.enums.FlagEnums;
 import com.zeeyeh.aletheia.config.model.entity.ConfigGroup;
-import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

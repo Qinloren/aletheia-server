@@ -1,11 +1,9 @@
 package com.zeeyeh.aletheia.config.model.vo;
 
 
+import com.zeeyeh.aletheia.common.db.enums.FlagEnums;
+import com.zeeyeh.aletheia.common.db.enums.ValueTypes;
 import com.zeeyeh.aletheia.config.model.entity.Config;
-import com.zeeyeh.aletheia.config.model.entity.ConfigGroup;
-import com.zeeyeh.aletheia.config.model.entity.ConfigLog;
-import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
-import com.zeeyeh.aletheia.config.model.enums.ValueTypes;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -13,7 +11,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 /**
  * 配置响应实体
@@ -61,11 +58,6 @@ public class ConfigVo {
     private String defaultValue;
 
     /**
-     * 可选项JSON，适用于下拉枚举
-     */
-    private String optionsJson;
-
-    /**
      * 是否必填：0否，1是
      */
     private FlagEnums requiredFlag;
@@ -76,9 +68,9 @@ public class ConfigVo {
     private FlagEnums editableFlag;
 
     /**
-     * 是否前台可见：0否，1是
+     * 是否前台可见：0否，1是，json条件字符串
      */
-    private FlagEnums visibleFlag;
+    private String visibleFlag;
 
     /**
      * 是否加密存储：0否，1是

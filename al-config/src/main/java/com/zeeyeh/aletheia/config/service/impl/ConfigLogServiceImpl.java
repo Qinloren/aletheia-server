@@ -11,7 +11,6 @@ import com.zeeyeh.aletheia.common.web.entity.PageResult;
 import com.zeeyeh.aletheia.config.mapper.ConfigLogMapper;
 import com.zeeyeh.aletheia.config.model.dto.ConfigLogCreateDto;
 import com.zeeyeh.aletheia.config.model.dto.ConfigLogPageQueryDto;
-import com.zeeyeh.aletheia.config.model.dto.ConfigPageQueryDto;
 import com.zeeyeh.aletheia.config.model.entity.ConfigLog;
 import com.zeeyeh.aletheia.config.model.vo.ConfigLogVo;
 import com.zeeyeh.aletheia.config.service.ConfigLogService;

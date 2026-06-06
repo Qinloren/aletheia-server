@@ -1,9 +1,10 @@
 package com.zeeyeh.aletheia.config.model.dto;
 
+import com.zeeyeh.aletheia.common.db.enums.FlagEnums;
+import com.zeeyeh.aletheia.common.db.enums.ValueTypes;
 import com.zeeyeh.aletheia.config.model.entity.Config;
-import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
-import com.zeeyeh.aletheia.config.model.enums.ValueTypes;
 import io.github.linpeilie.annotations.AutoMapper;
+import io.github.linpeilie.annotations.AutoMapping;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -50,28 +51,26 @@ public class ConfigCreateDto {
     private String defaultValue;
 
     /**
-     * 可选项JSON，适用于下拉枚举
-     */
-    private String optionsJson;
-
-    /**
      * 是否必填
      */
+    @AutoMapping(target = "requiredFlag")
     private FlagEnums required;
 
     /**
      * 是否可编辑
      */
+    @AutoMapping(target = "editableFlag")
     private FlagEnums editable;
 
     /**
      * 是否前台可见
      */
-    private FlagEnums visible;
+    private String visible;
 
     /**
      * 是否加密存储
      */
+    @AutoMapping(target = "encryptedFlag")
     private FlagEnums encrypted;
 
     /**

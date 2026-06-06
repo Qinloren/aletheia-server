@@ -2,12 +2,12 @@ package com.zeeyeh.aletheia.config.service;
 
 
 import com.mybatisflex.core.service.IService;
+import com.zeeyeh.aletheia.common.db.enums.FlagEnums;
 import com.zeeyeh.aletheia.common.web.entity.PageResult;
 import com.zeeyeh.aletheia.config.model.dto.ConfigGroupCreateDto;
 import com.zeeyeh.aletheia.config.model.dto.ConfigGroupPageQueryDto;
 import com.zeeyeh.aletheia.config.model.dto.ConfigGroupUpdateDto;
 import com.zeeyeh.aletheia.config.model.entity.ConfigGroup;
-import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
 import com.zeeyeh.aletheia.config.model.vo.ConfigGroupVo;
 
 import java.util.Collection;

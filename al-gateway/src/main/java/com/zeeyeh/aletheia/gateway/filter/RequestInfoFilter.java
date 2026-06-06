@@ -29,6 +29,8 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class RequestInfoFilter implements GlobalFilter, Ordered {
 
+    private final TokenGenerator tokenGenerator;
+
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         ServerHttpRequest request = exchange.getRequest();
@@ -45,8 +47,8 @@ public class RequestInfoFilter implements GlobalFilter, Ordered {
 
         String authorization = headers.getFirst("Authorization");
         String token;
-        if (TokenGenerator.isTokenFormatValid(authorization, TokenType.ACCESS)
-                || TokenGenerator.isTokenFormatValid(authorization, TokenType.REFRESH)) {
+        if (tokenGenerator.isTokenFormatValid(authorization, TokenType.ACCESS)
+                || tokenGenerator.isTokenFormatValid(authorization, TokenType.REFRESH)) {
             token = authorization;
         } else {
             token = "";

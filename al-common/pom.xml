@@ -15,6 +15,7 @@
         <module>al-common-core</module>
         <module>al-common-web</module>
         <module>al-common-db</module>
+        <module>al-common-notice</module>
     </modules>
 
     <properties>
@@ -36,6 +37,11 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>${bcprov.version}</version>
         </dependency>
     </dependencies>
 </project>

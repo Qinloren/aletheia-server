@@ -1,6 +1,7 @@
 package com.zeeyeh.aletheia.common.core.utils;
 
 import cn.hutool.core.lang.Validator;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 
 import java.net.InetSocketAddress;
@@ -24,6 +25,28 @@ public class IpUtil {
             "172.20.", "172.21.", "172.22.", "172.23.", "172.24.", "172.25.",
             "172.26.", "172.27.", "172.28.", "172.29.", "172.30.", "172.31."
     ));
+
+    /**
+     * 获取真实客户端IP（推荐使用）
+     * 安全可靠，防止伪造，支持多级代理
+     */
+    public static String getClientRealIp(HttpServletRequest request) {
+        // 1. 优先检查X-Forwarded-For（处理多级代理）
+        String ip = parseXForwardedFor(request.getHeader("X-Forwarded-For"));
+        if (isValidPublicIp(ip)) {
+            return ip;
+        }
+
+        // 2. 检查其他代理头
+        ip = getIpFromHeaders(request);
+        if (isValidPublicIp(ip)) {
+            return ip;
+        }
+
+        // 3. 最后使用RemoteAddr
+        ip = request.getRemoteHost();
+        return LOCALHOST_IPV6.equals(ip) ? LOCALHOST_IP : ip;
+    }
 
     /**
      * 获取真实客户端IP（推荐使用）
@@ -91,6 +114,24 @@ public class IpUtil {
 
         for (String header : headers) {
             String ip = request.getHeaders().getFirst(header);
+            if (isValidIp(ip)) {
+                return ip;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 从其他头字段获取IP
+     */
+    private static String getIpFromHeaders(HttpServletRequest request) {
+        String[] headers = {
+                "X-Real-IP", "Proxy-Client-IP", "WL-Proxy-Client-IP",
+                "HTTP_CLIENT_IP", "HTTP_X_FORWARDED_FOR"
+        };
+
+        for (String header : headers) {
+            String ip = request.getHeader(header);
             if (isValidIp(ip)) {
                 return ip;
             }

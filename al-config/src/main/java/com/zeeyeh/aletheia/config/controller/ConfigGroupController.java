@@ -1,10 +1,10 @@
 package com.zeeyeh.aletheia.config.controller;
 
+import com.zeeyeh.aletheia.common.db.enums.FlagEnums;
 import com.zeeyeh.aletheia.common.web.entity.PageResult;
 import com.zeeyeh.aletheia.config.model.dto.ConfigGroupCreateDto;
 import com.zeeyeh.aletheia.config.model.dto.ConfigGroupPageQueryDto;
 import com.zeeyeh.aletheia.config.model.dto.ConfigGroupUpdateDto;
-import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
 import com.zeeyeh.aletheia.config.model.vo.ConfigGroupVo;
 import com.zeeyeh.aletheia.config.service.ConfigGroupService;
 import org.springframework.web.bind.annotation.*;

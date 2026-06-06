@@ -1,9 +1,12 @@
 package com.zeeyeh.aletheia.config.model.entity;
 
-import com.mybatisflex.annotation.*;
+import com.mybatisflex.annotation.Column;
+import com.mybatisflex.annotation.Id;
+import com.mybatisflex.annotation.KeyType;
+import com.mybatisflex.annotation.Table;
 import com.mybatisflex.core.keygen.KeyGenerators;
-import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
-import com.zeeyeh.aletheia.config.model.enums.ValueTypes;
+import com.zeeyeh.aletheia.common.db.enums.FlagEnums;
+import com.zeeyeh.aletheia.common.db.enums.ValueTypes;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -12,7 +15,6 @@ import lombok.NoArgsConstructor;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.util.List;
 
 /**
  * 配置项表 实体类。
@@ -67,11 +69,6 @@ public class Config implements Serializable {
     private String defaultValue;
 
     /**
-     * 可选项JSON，适用于下拉枚举
-     */
-    private String optionsJson;
-
-    /**
      * 是否必填：0否，1是
      */
     private FlagEnums requiredFlag;
@@ -82,9 +79,9 @@ public class Config implements Serializable {
     private FlagEnums editableFlag;
 
     /**
-     * 是否前台可见：0否，1是
+     * 是否前台可见：0否，1是，json条件字符串
      */
-    private FlagEnums visibleFlag;
+    private String visible;
 
     /**
      * 是否加密存储：0否，1是

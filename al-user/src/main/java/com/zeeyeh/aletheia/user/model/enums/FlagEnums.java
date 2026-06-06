@@ -1,4 +1,4 @@
-package com.zeeyeh.aletheia.config.model.enums;
+package com.zeeyeh.aletheia.user.model.enums;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
@@ -7,16 +7,13 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
- * 值类型枚举
+ * 标记枚举
  */
 @Getter
 @AllArgsConstructor
-public enum ValueTypes {
-    STRING(0, "字符串"),
-    NUMBER(1, "数字"),
-    BOOL(2, "布尔"),
-    JSON(3, "json"),
-    RICH_TEXT(4, "富文本"),
+public enum FlagEnums {
+    NO(0, "否"),
+    YES(1, "是"),
     ;
 
     @EnumValue
@@ -25,10 +22,10 @@ public enum ValueTypes {
     private final String message;
 
     @JsonCreator
-    public static ValueTypes fromValue(int value) {
-        for (ValueTypes valueType : values()) {
-            if (valueType.value == value) {
-                return valueType;
+    public static FlagEnums fromValue(int value) {
+        for (FlagEnums flagEnums : values()) {
+            if (flagEnums.value == value) {
+                return flagEnums;
             }
         }
         throw new IllegalArgumentException("Invalid value: " + value);

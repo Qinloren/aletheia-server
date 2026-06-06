@@ -9,21 +9,22 @@ import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.zeeyeh.aletheia.common.core.constants.ErrorCode;
+import com.zeeyeh.aletheia.common.core.context.holder.RequestInfoHolder;
 import com.zeeyeh.aletheia.common.core.exception.BusinessException;
+import com.zeeyeh.aletheia.common.db.enums.FlagEnums;
 import com.zeeyeh.aletheia.common.web.entity.PageResult;
+import com.zeeyeh.aletheia.config.event.ConfigChangedEvent;
 import com.zeeyeh.aletheia.config.mapper.ConfigMapper;
 import com.zeeyeh.aletheia.config.model.dto.ConfigCreateDto;
-import com.zeeyeh.aletheia.config.model.dto.ConfigGroupUpdateDto;
 import com.zeeyeh.aletheia.config.model.dto.ConfigPageQueryDto;
 import com.zeeyeh.aletheia.config.model.dto.ConfigUpdateDto;
 import com.zeeyeh.aletheia.config.model.entity.Config;
 import com.zeeyeh.aletheia.config.model.entity.ConfigCacheKeys;
-import com.zeeyeh.aletheia.config.model.enums.FlagEnums;
-import com.zeeyeh.aletheia.config.model.vo.ConfigGroupVo;
 import com.zeeyeh.aletheia.config.model.vo.ConfigVo;
 import com.zeeyeh.aletheia.config.service.ConfigService;
 import io.github.linpeilie.Converter;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -41,18 +42,20 @@ import java.util.stream.Collectors;
 @Service
 public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, Config> implements ConfigService {
 
-    @Value("${app.redis.ttl:30}")
+    private final ApplicationEventPublisher applicationEventPublisher;
+    @Value("${aletheia.redis.ttl:30}")
     private Long cacheTtl;
-    @Value("${app.redis.null_ttl:30}")
+    @Value("${aletheia.redis.null_ttl:30}")
     private Long cacheNullTtl;
     private final Converter converter;
     private final ConfigMapper configMapper;
     private final RedisTemplate<String, Object> redisTemplate;
 
-    public ConfigServiceImpl(Converter converter, ConfigMapper configMapper, RedisTemplate<String, Object> redisTemplate) {
+    public ConfigServiceImpl(Converter converter, ConfigMapper configMapper, RedisTemplate<String, Object> redisTemplate, ApplicationEventPublisher applicationEventPublisher) {
         this.converter = converter;
         this.configMapper = configMapper;
         this.redisTemplate = redisTemplate;
+        this.applicationEventPublisher = applicationEventPublisher;
     }
 
     @Override
@@ -60,22 +63,51 @@ public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, Config> impleme
         Config config = converter.convert(createDto, Config.class);
         config.setCreatedAt(LocalDateTime.now());
         config.setUpdatedAt(LocalDateTime.now());
+        config.setCreatedAt(LocalDateTime.now());
+        config.setCreatedBy(RequestInfoHolder.getUserId());
         config.setStatus(FlagEnums.YES);
         this.save(config);
+        applicationEventPublisher.publishEvent(ConfigChangedEvent.builder()
+                .configId(config.getId())
+                .eventKey(UUID.randomUUID().toString())
+                .configKey(config.getKey())
+                .oldValue(config.getValue())
+                .reason("创建配置")
+                .changedBy(RequestInfoHolder.getUserId())
+                .clientIp(RequestInfoHolder.getClientIp())
+                .publishAt(LocalDateTime.now())
+                .build());
         return config.getId();
     }
 
     @Override
     public void updateConfig(ConfigUpdateDto updateDto) {
+        this.updateConfig(updateDto, updateDto.getStatus() != null);
+    }
+
+    public void updateConfig(ConfigUpdateDto updateDto, boolean isStatus) {
         Config config = this.getById(updateDto.getId());
         if (config == null) {
             throw new BusinessException(ErrorCode.PARAM_ERROR, "配置不存在");
         }
+        String oldValue = config.getValue();
         BeanUtil.copyProperties(updateDto, config, CopyOptions.create()
                 .ignoreNullValue()
                 .setIgnoreProperties("id", "createdAt", "createdBy", "deleted")
                 .ignoreError());
         this.updateById(config);
+        String reason = isStatus ? "更改配置状态" : "更改配置";
+        applicationEventPublisher.publishEvent(ConfigChangedEvent.builder()
+                .configId(config.getId())
+                .eventKey(UUID.randomUUID().toString())
+                .configKey(config.getKey())
+                .oldValue(oldValue)
+                .newValue(updateDto.getValue())
+                .reason(reason)
+                .changedBy(RequestInfoHolder.getUserId())
+                .clientIp(RequestInfoHolder.getClientIp())
+                .publishAt(LocalDateTime.now())
+                .build());
     }
 
     @Override
@@ -140,7 +172,7 @@ public class ConfigServiceImpl extends ServiceImpl<ConfigMapper, Config> impleme
             throw new BusinessException(ErrorCode.PARAM_ERROR, "配置不存在");
         }
         ConfigVo configVo = converter.convert(config, ConfigVo.class);
-        redisTemplate.opsForValue().set(cacheKey, configVo, cacheTtl, TimeUnit.MINUTES);
+        redisTemplate.opsForValue().set(cacheKey, configVo, cacheTtl, TimeUnit.SECONDS);
         return configVo;
     }
 

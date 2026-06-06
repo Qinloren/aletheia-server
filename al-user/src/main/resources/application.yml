@@ -1,0 +1,35 @@
+server:
+  port: 19803
+spring:
+  config:
+    import:
+      - optional:nacos:al-user.yaml
+      - nacos:aletheia.yaml
+  application:
+    name: aletheia-user
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos123..
+        namespace: fb80a852-8e13-4bde-b6e4-d7c653938c7e
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos123..
+        namespace: fb80a852-8e13-4bde-b6e4-d7c653938c7e
+        group: DEFAULT_GROUP
+    stream:
+      rocketmq:
+        binder:
+          name-server: localhost:9876
+      bindings:
+        follow-count-out-0:
+          destination: follow-count-topic
+          content-type: application/json
+        follow-count-in-0:
+          destination: follow-count-topic
+          content-type: application/json
+          group: follow-count-consumer-group

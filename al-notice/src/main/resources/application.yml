@@ -1,0 +1,36 @@
+server:
+  port: 19802
+spring:
+  config:
+    import:
+      - optional:nacos:al-notice.yaml
+      - nacos:aletheia.yaml
+  application:
+    name: aletheia-notice
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos123..
+        namespace: fb80a852-8e13-4bde-b6e4-d7c653938c7e
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        username: nacos
+        password: nacos123..
+        namespace: fb80a852-8e13-4bde-b6e4-d7c653938c7e
+        group: DEFAULT_GROUP
+    stream:
+      rocketmq:
+        binder:
+          name-server: localhost:9876
+      bindings:
+        input:
+          content-type: application/json
+          destination: aletheia-notice-topic
+          group: aletheia-notice
+        output:
+          content-type: application/json
+          destination: aletheia-notice-topic
+          group: aletheia-notice
